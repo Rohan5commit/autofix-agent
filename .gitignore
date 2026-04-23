@@ -1,0 +1,44 @@
+node_modules/
+.DS_Store
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+services/*/.venv/
+
+# Environment files (never commit secrets)
+.env
+services/*/.env
+
+# Logs
+*.log
+
+# Test / coverage artefacts
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Editor artefacts
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+.adk
+
+# Claude Code local session state
+.claude/

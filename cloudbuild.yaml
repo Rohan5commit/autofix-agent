@@ -1,0 +1,47 @@
+steps:
+  # Build the autofix service image and tag with both commit SHA and latest
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '--cache-from'
+      - 'gcr.io/$PROJECT_ID/autofix:latest'
+      - '-t'
+      - 'gcr.io/$PROJECT_ID/autofix:$COMMIT_SHA'
+      - '-t'
+      - 'gcr.io/$PROJECT_ID/autofix:latest'
+      - '.'
+    dir: 'services/autofix'
+
+  # Push both tags
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/autofix:$COMMIT_SHA']
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/autofix:latest']
+
+  # Deploy to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'autofix'
+      - '--image'
+      - 'gcr.io/$PROJECT_ID/autofix:$COMMIT_SHA'
+      - '--region'
+      - 'us-central1'
+      - '--platform'
+      - 'managed'
+      - '--allow-unauthenticated'
+      - '--memory'
+      - '512Mi'
+      - '--cpu'
+      - '1'
+      - '--concurrency'
+      - '80'
+      - '--timeout'
+      - '300'
+
+images:
+  - 'gcr.io/$PROJECT_ID/autofix:$COMMIT_SHA'
+  - 'gcr.io/$PROJECT_ID/autofix:latest'

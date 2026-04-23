@@ -1,0 +1,104 @@
+{
+  "action": "created",
+  "installation": {
+    "uuid": "00000000-0000-0000-0000-000000000000"
+  },
+  "actor": {
+    "type": "application",
+    "id": "sentry",
+    "name": "Sentry"
+  },
+  "data": {
+    "triggered_rule": "High priority errors",
+    "event": {
+      "event_id": "1234567890abcdef1234567890abcdef",
+      "issue_id": "9001",
+      "project": 1,
+      "level": "error",
+      "platform": "javascript",
+      "title": "TypeError: Cannot read property 'amount' of undefined",
+      "culprit": "charge(src/services/checkout)",
+      "location": "src/services/checkout.ts",
+      "datetime": "2026-04-20T14:32:11.000000Z",
+      "url": "https://sentry.io/api/0/projects/acme/example-app/events/1234567890abcdef1234567890abcdef/",
+      "web_url": "https://acme.sentry.io/issues/9001/",
+      "issue_url": "https://sentry.io/api/0/issues/9001/",
+      "environment": "production",
+      "release": "example-app@1.8.2",
+      "tags": [
+        ["environment", "production"],
+        ["level", "error"],
+        ["release", "example-app@1.8.2"],
+        ["runtime", "node"]
+      ],
+      "metadata": {
+        "type": "TypeError",
+        "value": "Cannot read property 'amount' of undefined",
+        "filename": "src/services/checkout.ts",
+        "function": "charge"
+      },
+      "exception": {
+        "values": [
+          {
+            "type": "TypeError",
+            "value": "Cannot read property 'amount' of undefined",
+            "stacktrace": {
+              "frames": [
+                {
+                  "filename": "src/orders/process.ts",
+                  "abs_path": "/app/src/orders/process.ts",
+                  "function": "processOrder",
+                  "module": "orders.process",
+                  "lineno": 108,
+                  "colno": 5,
+                  "context_line": "  return checkoutService.charge(order);",
+                  "pre_context": [
+                    "async function processOrder(order) {",
+                    "  await validateOrder(order);"
+                  ],
+                  "post_context": [
+                    "}",
+                    ""
+                  ],
+                  "in_app": true
+                },
+                {
+                  "filename": "src/services/checkout.ts",
+                  "abs_path": "/app/src/services/checkout.ts",
+                  "function": "charge",
+                  "module": "services.checkout",
+                  "lineno": 42,
+                  "colno": 18,
+                  "context_line": "    return stripe.charges.create({ amount: order.amount, currency: 'usd' });",
+                  "pre_context": [
+                    "class CheckoutService {",
+                    "  async charge(order) {"
+                  ],
+                  "post_context": [
+                    "  }",
+                    "}"
+                  ],
+                  "in_app": true
+                }
+              ]
+            },
+            "mechanism": {
+              "type": "generic",
+              "handled": false
+            }
+          }
+        ]
+      },
+      "user": {
+        "id": "user-00000",
+        "ip_address": "0.0.0.0"
+      },
+      "contexts": {
+        "runtime": {
+          "name": "node",
+          "version": "20.11.0"
+        }
+      }
+    }
+  }
+}

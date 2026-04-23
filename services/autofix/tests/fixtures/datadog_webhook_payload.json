@@ -1,0 +1,24 @@
+{
+  "event_id": "7421980123",
+  "event_type": "error_tracking",
+  "title": "TypeError in CheckoutService.charge",
+  "message": "Cannot read property 'amount' of undefined",
+  "link": "https://app.datadoghq.com/apm/error-tracking/issue/7421980123",
+  "priority": "P1",
+  "alert_transition": "Triggered",
+  "date_happened": "2026-04-20T14:32:11Z",
+  "error": {
+    "type": "TypeError",
+    "message": "Cannot read property 'amount' of undefined",
+    "stack": "TypeError: Cannot read property 'amount' of undefined\n    at CheckoutService.charge (src/services/checkout.ts:42:18)\n    at processOrder (src/orders/process.ts:108:5)",
+    "function": "charge",
+    "file": "src/services/checkout.ts",
+    "line": 42
+  },
+  "tags": [
+    "env:prod",
+    "service:checkout",
+    "runtime:node",
+    "version:1.8.2"
+  ]
+}
